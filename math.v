@@ -1,8 +1,8 @@
-Require Import Zdiv.
-Require Import List.
-Require Import Arith.
-Require Import Zquot.
-Require Import PeanoNat.
+From Stdlib Require Import Zdiv.
+From Stdlib Require Import List.
+From Stdlib Require Import Arith.
+From Stdlib Require Import Zquot.
+From Stdlib Require Import PeanoNat.
 Import Nat.
 Require Export ucp.
 Require Export logic.
@@ -18,7 +18,7 @@ Proof.
   apply eq_nat_dec.
 Defined.
 
-Require Import Lia.
+From Stdlib Require Import Lia.
 Lemma pltppq : forall p q, (0 <= q -> p <= p + q)%Z.
 Proof.
   intros. lia.

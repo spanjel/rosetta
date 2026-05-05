@@ -1,5 +1,5 @@
-Require Import List.
-Require Import Arith.
+From Stdlib Require Import List.
+From Stdlib Require Import Arith.
 
 Fixpoint inb {A} (dec : forall a b : A, {a=b}+{a<>b}) x l : bool :=
   match l with

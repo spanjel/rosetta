@@ -1,4 +1,4 @@
-Require Import List.
+From Stdlib Require Import List.
 
 Fixpoint prisoo' nd n k accu :=
   match nd with

@@ -1,4 +1,4 @@
-Require Import List.
+From Stdlib Require Import List.
 Require Export ucp.
 Require Export logic.
 Require Export nat_facts.
@@ -369,7 +369,7 @@ Proof.
       assumption.
 Qed.
 
-Require Import PeanoNat.
+From Stdlib Require Import PeanoNat.
 Lemma paired_even :
   forall
     A
@@ -427,7 +427,7 @@ Proof.
   simpl in Hx. assumption.
 Qed.
 
-Require Import Permutation.
+From Stdlib Require Import Permutation.
 Lemma setleneq :
   forall A (l ll : list A),
     NoDup l ->

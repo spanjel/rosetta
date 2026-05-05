@@ -1,7 +1,7 @@
-Require Import Arith.
-Require Import List.
+From Stdlib Require Import Arith.
+From Stdlib Require Import List.
 Require Export logic.
-Require Import Lia.
+From Stdlib Require Import Lia.
 
 Lemma Olen : forall n, 0 <= n. intro. induction n. constructor. constructor. assumption. Qed.
 

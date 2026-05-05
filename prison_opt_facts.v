@@ -1,9 +1,9 @@
 Require Export prison_opt.
 Require Import math.
 
-Require Import List.
-Require Import Arith.
-Require Import Lia.
+From Stdlib Require Import List.
+From Stdlib Require Import Arith.
+From Stdlib Require Import Lia.
 
 Record prisoostack : Set :=
   {

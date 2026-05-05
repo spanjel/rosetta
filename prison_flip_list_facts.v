@@ -1,10 +1,10 @@
 Require Export prison_flip_list.
 Require Import prison.
 
-Require Import Arith.
-Require Import List.
+From Stdlib Require Import Arith.
+From Stdlib Require Import List.
 Require Import Nat.
-Require Import Lia.
+From Stdlib Require Import Lia.
 
 Require Import prison_facts.
 Require Import logic.

@@ -1,4 +1,4 @@
-Require Import List.
+From Stdlib Require Import List.
 Require Export ucp.
 
 Definition compose {A B C : Type} (f : A -> B) (g : B -> C) : A -> C := fun a => g (f a).

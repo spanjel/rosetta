@@ -1,6 +1,6 @@
-Require Import List.
-Require Import Eqdep_dec.
-Require Import Peano_dec.
+From Stdlib Require Import List.
+From Stdlib Require Import Eqdep_dec.
+From Stdlib Require Import Peano_dec.
 
 Require Export prison.
 Require Import list_facts.

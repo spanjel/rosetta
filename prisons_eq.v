@@ -6,10 +6,10 @@ Require Import prison_facts.
 Require Import prison_opt_facts.
 Require Import prison_flip_list_facts.
 
-Require Import PeanoNat.
-Require Import List.
-Require Import Arith.
-Require Import Lia.
+From Stdlib Require Import PeanoNat.
+From Stdlib Require Import List.
+From Stdlib Require Import Arith.
+From Stdlib Require Import Lia.
 Require Import Nat.
 
 Fixpoint with_index {A} (l : list A) (idx : nat) :=

@@ -1,4 +1,4 @@
-Require Import List.
+From Stdlib Require Import List.
 
 Fixpoint rep {A} (a : A) n :=
   match n with
