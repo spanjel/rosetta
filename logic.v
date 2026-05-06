@@ -50,7 +50,7 @@ Lemma demorgan1 :
   forall P Q, ~(P \/ Q) <-> (~P /\ ~Q).
 Proof.
   split; intros.
-  split; intro; elim H; [ left | right ]; assumption. 
+  split; intro; elim H; [ left | right ]; assumption.
   intro. destruct H. destruct H0; [ elim H | elim H1 ]; assumption.
 Qed.
 

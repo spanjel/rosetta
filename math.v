@@ -98,7 +98,7 @@ Proof.
   assert (n < x) as nltx. lia.
   assert (x <> 0) as xnz. lia.
   rewrite <- (Nat.mod_small_iff _ _ xnz) in nltx.
-  rewrite nltx. assumption.  
+  rewrite nltx. assumption.
 Qed.
 
 Lemma gtnotdivides : forall n m, n <> 0 -> n < m -> n mod m <> 0.
@@ -201,7 +201,7 @@ Lemma deneqden :
     d1 <> 0 ->
     n mod d1 = 0 ->
     d2 <> 0 ->
-    n mod d2 = 0 -> 
+    n mod d2 = 0 ->
     n / d1 = n / d2 ->
     d1 = d2.
 Proof.
@@ -251,7 +251,7 @@ Qed.
 
 Lemma fsqd : forall n k, n = k * k -> n mod k = 0.
 Proof.
-  intros. rewrite H. 
+  intros. rewrite H.
   destruct (eq_nat_dec k 0).
   subst. simpl. reflexivity.
   apply Div0.mod_mul.
@@ -262,7 +262,7 @@ Proof with auto.
   intros n k knz.
   split; [ intros [ kdiv [ ndkdiv keqndk ] ] | intro nsq ].
   - apply nfsq...
-  - split; [ | split; [ apply divisorpair | apply fsqn ] ]; auto; apply fsqd...    
+  - split; [ | split; [ apply divisorpair | apply fsqn ] ]; auto; apply fsqd...
 Qed.
 
 Lemma sqrtuniq : forall n k l, n = k * k -> n = l * l -> k = l.
@@ -288,7 +288,7 @@ Qed.
 Lemma divdiv :
   forall n k m (knz : k <> 0) (nnz : n <> 0),
     k mod m = 0 ->
-    n mod k = 0 -> 
+    n mod k = 0 ->
     n mod m = 0.
 Proof.
   intros n k m knz nnz mdivk kdivn.
@@ -338,7 +338,7 @@ Proof.
     destruct n; auto.
     assert (Hx := Nat.sqrt_le_mono 1 (S (S n))).
     assert (1 <= S (S n)); [ lia | ].
-    assert (Hy := Hx H0). rewrite H in Hy. 
+    assert (Hy := Hx H0). rewrite H in Hy.
     rewrite Nat.sqrt_1 in Hy.
     lia.
   - rewrite H.
@@ -373,7 +373,7 @@ Proof.
   generalize ndsqdiv. intro neqnsq. rewrite <- Hz in neqnsq. clear Hz.
   destruct (sqrt_spec n); [ lia | ]. unfold lt in H2. simpl in H2.
   assert (n <= sqrt n + sqrt n * S (sqrt n)). lia. clear H2.
-  assert (sqrt n <= n / sqrt n <= 2 + sqrt n). split. 
+  assert (sqrt n <= n / sqrt n <= 2 + sqrt n). split.
     assumption. assert (Hxx := Div0.div_le_mono n (sqrt n + sqrt n * S (sqrt n)) (sqrt n) H3).
     assert (sqrt n + sqrt n * S (sqrt n) = sqrt n * (2 + (sqrt n))).
       assert (2 + sqrt n = 1 + S (sqrt n)). lia. rewrite H2. rewrite mul_add_distr_l.
@@ -463,13 +463,13 @@ Lemma divisors_nsr_nz :
 Proof.
   intros. intro. unfold divisors_nsr in H.
   destruct (eq_nat_dec n _).
-  - subst. 
+  - subst.
     assert (Hx := in_remove eq_nat_dec _ _ _ H).
     destruct Hx as [ Hx _ ].
     assert (Hy := divisors_raw_nz).
     assert (Hy := Hy _ _ _ Hx).
     elim Hy; reflexivity.
-  - subst. 
+  - subst.
     assert (Hy := divisors_raw_nz).
     assert (Hy := Hy _ _ _ H).
     elim Hy; reflexivity.
@@ -609,7 +609,7 @@ Proof.
     assert (j := ainndain _ i).
     apply inlinsigl; auto.
     rewrite e. assumption.
-    
+
   - destruct pairsig as [ pair' pairpairs ].
     assert (forall a b : {x|In x l}, {a=b}+{a<>b}) as eq_signat_dec.
       intros. destruct a, b. destruct (eq_nat_dec x0 x1).
@@ -840,7 +840,7 @@ Proof.
   assert (forall a : {x | x <> 0}, ~ issq (proj1_sig a) -> Even (length (divisors_raw (proj2_sig a)))) as divisorparity_nsq'.
     intros. apply divisorparity_nsq; assumption.
   assert (Hx := Hy divisorparity_nsq' x). clear Hy divisorparity_nsq'.
-  
+
   unfold x in Hx. simpl in Hx. assumption.
 Qed.
 
@@ -856,7 +856,7 @@ Proof.
   - intros. destruct a; [ lia | ]. destruct a; [ lia | ]. destruct a; lia.
   - intros. destruct a; [ lia | ]. destruct a; [ lia | ]. destruct a; try lia.
 Qed.
-  
+
 Lemma minsqdiff :
   forall a b,
     issq a ->

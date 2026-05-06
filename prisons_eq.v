@@ -67,7 +67,7 @@ Lemma lencontract :
 Proof.
   intros. simpl in *. injection H. intros. assumption.
 Qed.
-    
+
 Lemma zipunfold :
   forall A B (a : A) l (b : B) ll pf,
     proj1_sig (zip (a::l) (b::ll) pf) = (a, b)::(proj1_sig (zip l ll (lencontract _ _ _ _ _ _ pf))).
@@ -202,7 +202,7 @@ Lemma withindex_unfold :
     with_index (l ++ a::nil) n = with_index l n ++ ((a, n + length l)::nil).
 Proof.
   induction l.  simpl. intros. rewrite Nat.add_comm. simpl. reflexivity.
-  intros. 
+  intros.
   assert (IHl' := IHl a0 (S n)). clear IHl.
   simpl. rewrite IHl'. rewrite (Nat.add_comm n). simpl. rewrite Nat.add_comm. reflexivity.
 Qed.
@@ -292,7 +292,7 @@ Proof.
   assert (Hz := Hy tmp). clear Hy tmp. rewrite Forall_forall in Hz.
   destruct (fliplwhile _ _ _ _) as [ x [ xlenrblen xid ] ]. simpl in *.
   assert (length x = length (base ++ basee::nil)). rewrite length_rev in xlenrblen. assumption.
-  unfold oddmap. 
+  unfold oddmap.
   rewrite with_index_map.
   assert (idxcont x) as xcont. apply idxidemidxc with (l := rev (base ++ basee::nil)).
     rewrite H; auto. rewrite length_rev; auto. assumption. apply idxidemrefl. assumption.
@@ -327,123 +327,125 @@ Proof.
 Qed.
 
 Import Nat.
+
+Lemma inwipnz: forall n l (eqpf : l = with_index (prison n) 1) x, In x l -> snd x <> 0.
+Proof.
+    intros. subst. assert (Hx := withindindge _ _ _ _ H).
+    intro. rewrite <- H0 in Hx. lia.
+Qed.
+
+Lemma inwiponz: forall n l (eqpf : l = with_index (prisoo n) 1) x, In x l -> snd x <> 0.
+Proof.
+  intros. subst. assert (Hx := withindindge _ _ _ _ H).
+  intro. rewrite <- H0 in Hx. lia.
+Qed.
+
+Lemma door_open_iff_index_has_odd_number_of_divisors: forall n (n0 : n <> 0) l (eqpf : l = with_index (prison n) 1) x (inpf : In x l), (~Even (length (divisors_raw (inwipnz _ _ eqpf _ inpf)))) <-> fst x = true.
+Proof.
+  intros. assert (H := 1).
+  destruct (divisorspf (inwipnz _ _ eqpf _ inpf)).
+  assert (Hx := prisonl_idxle n).
+  assert (Hy := prisonl_alldiv n).
+  rewrite Forall_forall in *.
+  assert (l = with_index (prison n) 1) as Heqpwi; [ assumption | ].
+  rewrite prisoneq in Heqpwi.
+  rewrite with_idx_elim_prisonl in Heqpwi.
+  destruct (prisonl n) as [ pd pdpf ]. simpl in *. clear pdpf.
+  assert (In x (map
+           (fun e : fliplelem (S (n + 0)) =>
+            (odd(length (fe_divs (S (n + 0)) e)), fe_idx (S (n + 0)) e))
+           pd)).
+  { rewrite <- Heqpwi. assumption. }
+  assert (exists e, In e pd /\ x = (odd (length (fe_divs (S (n + 0)) e)), fe_idx (S (n + 0)) e)).
+  {
+    revert H2. clear. intros. induction pd. elim H2.
+    simpl in H2. destruct H2.
+    - exists a. simpl. split; [ left; reflexivity | ]. rewrite H. reflexivity.
+    - assert (Hxx := IHpd H). destruct Hxx. exists x0. simpl. split; [ right | ]; apply H0.
+  }
+  destruct H3 as [ x0 H3 ]. destruct H3 as [ x0inpd xdef ].
+  assert (Hy' := Hy _ x0inpd). clear Hy.
+  destruct x0. simpl in *. clear x0inpd Hx Heqpwi.
+  destruct fe_invariant as [ fidnz [ fdivset [ _ _ ] ] ].
+  rewrite xdef at 3. unfold fst in *.
+  rewrite <- even_spec.
+  destruct x. inversion xdef. rewrite <- H5 in *.
+  unfold snd in H0.
+  assert (forall n, In n fe_divs <-> In n (divisors_raw (inwipnz _ _ eqpf (b, n1) inpf))).
+  { intros. rewrite <- H1. rewrite Hy'. split; intro; assumption. }
+  clear Hy' H1.
+  assert (Hx := setleneq _ _ _ fdivset H0 H3).
+  rewrite Hx.
+  remember (length (divisors_raw _)).
+  clear. rewrite <- negb_odd. destruct (odd n2); firstorder; simpl; intro; discriminate.
+Qed.
+
+Lemma door_open_iff_index_is_square: forall n l (eqpf : l = with_index (prisoo n) 1) x (inpf : In x l), (issq (snd x)) <-> fst x = true.
+Proof.
+  intros.
+  assert (l = with_index (prisoo n) 1) as Heqpwio; [ assumption | ].
+  rewrite <- prisooeq in Heqpwio.
+  rewrite with_idx_elim_prisoo in Heqpwio.
+  rewrite Heqpwio in inpf. remember (prisoo'' _ _ _). revert inpf. clear.
+  intro. rename l0 into l. induction l; [ simpl; intros; contradiction | ].
+  simpl in inpf. destruct inpf.
+  - clear IHl. rewrite <- H in *. clear x H.
+    destruct a. simpl in *. rewrite ps_idxsqkz.
+    unfold s2b. simpl. split; intro.
+    + subst. reflexivity.
+    + destruct ps_k. reflexivity.
+      discriminate.
+  - apply IHl. assumption.
+Qed.
+
 Goal forall n, prison n = prisoo n.
 Proof.
-
   intros. destruct (eq_nat_dec n 0); [ subst; unfold prisoo; unfold prison; simpl; reflexivity | ].
   rewrite <- (withindeq bool (prison n) 1).
   rewrite <- (withindeq bool (prisoo n) 1).
   remember (with_index (prison n) 1) as pwi.
   remember (with_index (prisoo n) 1) as pwio.
   cut (pwi = pwio); [ intro; rewrite H; reflexivity | ].
-  assert (forall x, In x pwi -> (snd x) <> 0).
-  {
-    rewrite Heqpwi. clear. intros. assert (Hx := withindindge _ _ _ _ H).
-    intro. rewrite <- H0 in Hx. lia.
-  }
-  assert (forall x, In x pwio -> (snd x) <> 0).
-  {
-    rewrite Heqpwio. clear. intros. assert (Hx := withindindge _ _ _ _ H).
-    intro. rewrite <- H0 in Hx. lia.
-  }
 
-  cut (forall x (inpf : In x pwi), (~Even (length (divisors_raw (H x inpf)))) <-> fst x = true).
-  intro.
-  cut (forall x (inpf : In x pwio), (issq (snd x)) <-> fst x = true).
-  intro.
+  assert (forall x (inpf : In x pwi), (issq (snd x) <-> ~Even (length (divisors_raw (inwipnz _ _ Heqpwi _ inpf))))).
+  { intros. apply sqne. }
+  assert (forall x (inpf : In x pwio), (issq (snd x) <-> ~Even (length (divisors_raw (inwiponz _ _ Heqpwio _ inpf))))).
+  { intros. apply sqne. }
+  assert (lpeq := prisleneq). generalize lpeq. intro lpeqx.
+  specialize lpeq with n.
+  rewrite <- (withindeq _ (prison n) 1) in lpeq.
+  rewrite <- (withindeq _ (prisoo n) 1) in lpeq.
+  rewrite length_map in lpeq. rewrite <- Heqpwi in lpeq.
+  rewrite length_map in lpeq. rewrite <- Heqpwio in lpeq.
+  apply zipeq_left with lpeq.
+  rewrite Forall_forall. intros ? xinzip.
+  assert (Hxx := inwipnz _ _ Heqpwi (fst x)).
+  assert (Hyy := inwiponz _ _ Heqpwio (snd x)).
+  destruct x. simpl in *.
+  assert (Hin := inzipin _ _ _ _ _ _ xinzip). simpl in Hin. destruct Hin as [ pinpwi p0inpwio ].
+  assert (pnz := Hxx pinpwi). clear Hxx.
+  assert (p0nz := Hyy p0inpwio). clear Hyy.
 
-  - assert (forall x (inpf : In x pwi), (issq (snd x) <-> ~Even (length (divisors_raw (H _ inpf))))).
-      intros. apply sqne.
-    assert (forall x (inpf : In x pwio), (issq (snd x) <-> ~Even (length (divisors_raw (H0 _ inpf))))).
-      intros. apply sqne.
-    assert (lpeq := prisleneq). generalize lpeq. intro lpeqx.
-    specialize lpeq with n.
-    rewrite <- (withindeq _ (prison n) 1) in lpeq.
-    rewrite <- (withindeq _ (prisoo n) 1) in lpeq.
-    rewrite length_map in lpeq. rewrite <- Heqpwi in lpeq.
-    rewrite length_map in lpeq. rewrite <- Heqpwio in lpeq.
-    apply zipeq_left with lpeq.
-    generalize H. rename H into H'. intro H. rewrite <- Forall_forall in H.
-    generalize H0. rename H0 into H0'. intro H0. rewrite <- Forall_forall in H0.
-    assert (forall x (inpf : In x pwi), issq (snd x) <-> fst x = true).
-      intros. rewrite (H3 _ inpf). apply H1.
-    rewrite Forall_forall. intros.
-    rewrite Forall_forall in H, H0.
-    assert (Hxx := H (fst x)). clear H.
-    assert (Hyy := H0 (snd x)). clear H0.
-    destruct x. simpl in *.
-    assert (H := inzipin).
-    assert (Hin := H _ _ _ _ _ _ H6). clear H. simpl in Hin. destruct Hin.
-    assert (pnz := Hxx H). clear Hxx.
-    assert (p0nz := Hyy H0). clear Hyy.
-    assert (Hxx := H2 _ H0).
-    assert (Hyy := H5 _ H).
-    generalize lpeq. intro lpeq'. rewrite Heqpwi in lpeq'. rewrite Heqpwio in lpeq'.
-    assert (Hxy := withindindeq _ _ _ 1 (lpeqx n)).
-    cut (snd p = snd p0).
-    + intro. rewrite H7 in *.
-      rewrite Hyy in Hxx. destruct p; destruct p0.
-      simpl in *. rewrite H7. apply f_equal2; [ | reflexivity ].
-      destruct b; destruct b0; try reflexivity.
-      * destruct Hxx. rewrite H8; reflexivity.
-      * rewrite Hxx. reflexivity.
-    + subst. clear H3 H1 H4 lpeq' Hxx Hyy pnz p0nz lpeqx n0 H0' H H0 H2 H5 H'.
-      generalize lpeq. intro lpeq'.
-      rewrite <- length_map with (f:=@snd _ _) in lpeq'.
-      rewrite <- length_map with (f:=@snd _ _) in lpeq'.
-      assert (Hx := zipeq_right _ _ _ lpeq' Hxy).
-      rewrite Forall_forall in Hx.
-      assert (Hz := idxeq _ _ _ _ _ _ _ H6). simpl in Hz. assumption.
+  assert (Hxx := door_open_iff_index_is_square _ _ Heqpwio _ p0inpwio).
+  assert (forall x (inpf : In x pwi), issq (snd x) <-> fst x = true) as Hiffond.
+    intros. rewrite (H _ inpf). apply (door_open_iff_index_has_odd_number_of_divisors _ n0).
+  assert (Hyy := Hiffond _ pinpwi).
 
-  - intros. clear Heqpwi pwi H H1.
-    rewrite <- prisooeq in Heqpwio.
-    rewrite with_idx_elim_prisoo in Heqpwio.
-    rewrite Heqpwio in inpf. remember (prisoo'' _ _ _). revert inpf. clear.
-    intro. induction l; [ simpl; intros; contradiction | ].
-    simpl in inpf. destruct inpf.
-    + clear IHl. rewrite <- H in *. clear x H.
-      destruct a. simpl in *. rewrite ps_idxsqkz.
-      unfold s2b. simpl. split; intro.
-      * subst. reflexivity.
-      * destruct ps_k. reflexivity.
-        discriminate.
-    + apply IHl. assumption.
-
-  - intros. clear Heqpwio pwio H0.
-    destruct (divisorspf (H x inpf)).
-    rewrite prisoneq in Heqpwi.
-    assert (Hx := prisonl_idxle n).
-    assert (Hy := prisonl_alldiv n).
-    rewrite Forall_forall in *.
-    rewrite with_idx_elim_prisonl in Heqpwi.
-    destruct (prisonl n) as [ pd pdpf ]. simpl in *. clear pdpf.
-    assert (In x (map
-             (fun e : fliplelem (S (n + 0)) =>
-              (odd(length (fe_divs (S (n + 0)) e)), fe_idx (S (n + 0)) e))
-             pd)).
-    { rewrite <- Heqpwi. assumption. }
-    assert (exists e, In e pd /\ x = (odd (length (fe_divs (S (n + 0)) e)), fe_idx (S (n + 0)) e)).
-    {
-      revert H2. clear. intros. induction pd. elim H2.
-      simpl in H2. destruct H2.
-      - exists a. simpl. split; [ left; reflexivity | ]. rewrite H. reflexivity.
-      - assert (Hxx := IHpd H). destruct Hxx. exists x0. simpl. split; [ right | ]; apply H0.
-    }
-    destruct H3. destruct H3 as [ x0inpd xdef ].
-    assert (Hy' := Hy _ x0inpd). clear Hy.
-    destruct x0. simpl in *. clear x0inpd Hx Heqpwi.
-    destruct fe_invariant as [ fidnz [ fdivset [ _ _ ] ] ].
-    rewrite xdef at 3. unfold fst in *.
-    rewrite <- even_spec.
-    destruct x. inversion xdef. rewrite <- H5 in *.
-    unfold snd in H1.
-    assert (forall n, In n fe_divs <-> In n (divisors_raw (H (b, n1) inpf))).
-      intros. rewrite <- H1. rewrite Hy'. split; intro; assumption.
-    clear Hy' H1.
-    assert (Hx := setleneq _ _ _ fdivset H0 H3).
-    rewrite Hx.
-    remember (length (divisors_raw _)).
-    clear. rewrite <- negb_odd. destruct (odd n2); firstorder; simpl; intro; discriminate.
+  assert (Hyy2 := door_open_iff_index_has_odd_number_of_divisors).
+  generalize lpeq. intro lpeq'. rewrite Heqpwi in lpeq'. rewrite Heqpwio in lpeq'.
+  assert (Hxy := withindindeq _ _ _ 1 (lpeqx n)).
+  cut (snd p = snd p0).
+  - intro. rewrite H1 in *.
+    rewrite Hyy in Hxx. destruct p; destruct p0.
+    simpl in *. subst. apply f_equal2; [ | reflexivity ].
+    destruct b; destruct b0; firstorder.
+  - subst.
+    generalize lpeq. intro lpeq''.
+    rewrite <- length_map with (f:=@snd _ _) in lpeq''.
+    rewrite <- length_map with (f:=@snd _ _) in lpeq''.
+    assert (Hx := zipeq_right _ _ _ lpeq'' Hxy).
+    rewrite Forall_forall in Hx.
+    assert (Hz := idxeq _ _ _ _ _ _ _ xinzip). simpl in Hz. assumption.
 Qed.
 
 Print Assumptions Unnamed_thm.

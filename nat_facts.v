@@ -31,18 +31,18 @@ Proof.
     + apply pfx. assert (Hx := nlemnnemnlem _ _ H n1). unfold lt in Hx. assumption.
 Qed.
 
-Definition confprops'' l P nn := 
+Definition confprops'' l P nn :=
   NoDup l /\
   Forall (fun x => x < nn) l /\
   Forall P l /\
   (forall n, n < nn -> P n -> In n l).
 
-Definition confprops' (l : list nat) P := 
+Definition confprops' (l : list nat) P :=
   NoDup l /\
   Forall P l /\
   (forall n, P n -> In n l).
 
-Definition confprops (l : list nat) P := 
+Definition confprops (l : list nat) P :=
   NoDup l /\
   (forall n, P n <-> In n l).
 
@@ -56,7 +56,7 @@ Lemma areconf :
 Proof.
   intros.
   apply conf; [ | assumption ]. clear conf.
-  
+
   induction n using (nat_interval_ind ul). assumption.
   elim (pful _ H0). assumption.
 Qed.

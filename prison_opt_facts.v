@@ -77,7 +77,7 @@ Proof.
 
   exists (res ps_kle' ps_idxksq' ps_idxsqkz'); auto.
 Defined.
- 
+
 Definition xeqSynz {x y} (pf : x = S y) : x <> 0.
 Proof.
   intro. destruct x. discriminate pf. discriminate H.
@@ -106,7 +106,7 @@ Proof.
   rewrite ps_idxsqkz0. split; intro; assumption.
 Qed.
 
-Definition s2b (s : prisoostack) := 
+Definition s2b (s : prisoostack) :=
   match ps_k s with
     | 0 => true
     | S _ => false

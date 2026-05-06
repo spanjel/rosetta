@@ -126,14 +126,14 @@ Proof.
   destruct fe_invariant0 as [ idxnz [ dset [ dNle letdiffin ] ] ].
   rewrite Forall_forall in dNle.
   set (res := Build_fliplelem (S lim) fe_idx0 (S lim::fe_divs0)).
-  
+
   assert (fe_idx0 <> 0 /\
           NoDup (S lim :: fe_divs0) /\
           Forall (fun x : nat => (x = 0 \/ fe_idx0 mod x = 0) /\ x <= S lim)
                  (S lim :: fe_divs0) /\
           (forall x : nat,
              x <= S lim -> (fe_idx0 mod x = 0 <-> In x (S lim :: fe_divs0)))).
-         
+
   split; [ assumption | split; [ | split ] ].
 
   - simpl.
@@ -333,7 +333,7 @@ Proof.
     rewrite Nat.Div0.add_mod in H0.
     assert (lim = lim mod S lim). clear. rewrite Nat.mod_small. reflexivity. lia.
     rewrite <- H in H0.
-    assert (forall A (a b c : A), a = b -> b = c -> a = c). clear. intros. subst. reflexivity.    
+    assert (forall A (a b c : A), a = b -> b = c -> a = c). clear. intros. subst. reflexivity.
     assert (Hy := H1 _ _ _ _ H0 H). clear H1 H H0.
     assert (S lim <> 0) as Slimnz; [ lia | ].
     assert (Hz := apbmodmeqb_amodmz _ _ _ Slimnz Hy).
