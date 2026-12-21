@@ -2,7 +2,7 @@ Section nodup_in_pi.
 
 From Stdlib Require Import List.
 
-Local Notation pip P := (forall p1 p2 : P, p1 = p2).
+Local Abbreviation pip P := (forall p1 p2 : P, p1 = p2).
 Lemma NoDup_In_proof_irrelevant {A l} :
   (forall a b : A, pip (a = b)) -> NoDup l -> (forall a : A, pip (In a l)).
 Proof.
