@@ -1,6 +1,7 @@
-Section nodup_in_pi.
-
 From Stdlib Require Import List.
+From Stdlib Require Import Eqdep_dec.
+
+Section nodup_in_pi.
 
 Local Abbreviation pip P := (forall p1 p2 : P, p1 = p2).
 Lemma NoDup_In_proof_irrelevant {A l} :
@@ -13,7 +14,6 @@ Proof.
   apply f_equal; auto.
 Qed.
 
-From Stdlib Require Import Eqdep_dec.
 Lemma NoDup_In_proof_irrelevant2 {A l} :
   (forall a b : A, {a=b}+{a<>b}) -> NoDup l -> (forall a : A, pip (In a l)).
 Proof.
