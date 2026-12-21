@@ -1,11 +1,11 @@
-Require Import math.
+Require Import Top.math.
 
 From Stdlib Require Import List.
 
 From Stdlib Require Import Arith.
 From Stdlib Require Import Lia.
 
-Require Import list_facts.
+Require Import Top.list_facts.
 
 Definition hdx A (l : {l : list A | l <> nil}) :=
   match proj1_sig l as xx return proj1_sig l = xx -> A with

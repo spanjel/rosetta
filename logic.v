@@ -1,5 +1,5 @@
 From Stdlib Require Import List.
-Require Export ucp.
+Require Export Top.ucp.
 
 Definition compose {A B C : Type} (f : A -> B) (g : B -> C) : A -> C := fun a => g (f a).
 

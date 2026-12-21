@@ -1,7 +1,7 @@
 From Stdlib Require Import List.
-Require Export ucp.
-Require Export logic.
-Require Export nat_facts.
+Require Export Top.ucp.
+Require Export Top.logic.
+Require Export Top.nat_facts.
 
 Lemma eq_bool_dec : forall a b : bool, {a=b}+{a<>b}. Proof. decide equality. Qed.
 

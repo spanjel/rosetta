@@ -4,10 +4,10 @@ From Stdlib Require Import Arith.
 From Stdlib Require Import Zquot.
 From Stdlib Require Import PeanoNat.
 Import Nat.
-Require Export ucp.
-Require Export logic.
-Require Export list_facts.
-Require Import nodup_in_pi.
+Require Export Top.ucp.
+Require Export Top.logic.
+Require Export Top.list_facts.
+Require Import Top.nodup_in_pi.
 
 Inductive evenl A :=
 | Enil : evenl A

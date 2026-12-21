@@ -1,5 +1,5 @@
-Require Export prison_opt.
-Require Import math.
+Require Export Top.prison_opt.
+Require Import Top.math.
 
 From Stdlib Require Import List.
 From Stdlib Require Import Arith.

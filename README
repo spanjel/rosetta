@@ -17,4 +17,4 @@ prison_flip_list_facts.v/prisonl_alldiv: prove that the pass numbers in the list
 prison_flip_list_facts.v/prisoneq: prove that the prison end state is equal to the evenness of of the list length
 prisons_eq.v: prove that prison = prisoo, using the facts proved before
 
-build: coq_makefile -o Makefile *.v && make
+build: coq_makefile -Q . Top --rocq-package Top -o Makefile *.v && make

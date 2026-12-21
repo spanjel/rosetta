@@ -1,10 +1,10 @@
-Require Import prison.
-Require Import prison_opt.
-Require Import math.
+Require Import Top.prison.
+Require Import Top.prison_opt.
+Require Import Top.math.
 
-Require Import prison_facts.
-Require Import prison_opt_facts.
-Require Import prison_flip_list_facts.
+Require Import Top.prison_facts.
+Require Import Top.prison_opt_facts.
+Require Import Top.prison_flip_list_facts.
 
 From Stdlib Require Import PeanoNat.
 From Stdlib Require Import List.

@@ -2,8 +2,8 @@ From Stdlib Require Import List.
 From Stdlib Require Import Eqdep_dec.
 From Stdlib Require Import Peano_dec.
 
-Require Export prison.
-Require Import list_facts.
+Require Export Top.prison.
+Require Import Top.list_facts.
 
 Definition xorem l ll := map (fun e => xorb (fst e) (snd e)) (zipmin l ll).
 
