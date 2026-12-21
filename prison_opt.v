@@ -13,5 +13,6 @@ Fixpoint prisoo' nd n k accu :=
 Definition prisoo n := prisoo' n 1 0 nil.
 
 Goal prisoo 10 = true::false::false::true::false::false::false::false::true::false::nil.
+Proof.
   compute. reflexivity.
 Qed.

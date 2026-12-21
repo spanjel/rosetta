@@ -90,7 +90,7 @@ Proof.
     revert kpf. clear. intro. lia.
 Defined.
 
-Lemma idxidemnil : forall lim lim', @idxidem lim lim' nil nil. unfold idxidem. simpl. constructor. Qed.
+Lemma idxidemnil : forall lim lim', @idxidem lim lim' nil nil. Proof. unfold idxidem. simpl. constructor. Qed.
 
 Definition convlnil
            lim (l : list (fliplelem lim))
@@ -102,7 +102,7 @@ Proof.
   apply v.
 Defined.
 
-Lemma nltSn : forall n, n < S n. intros. lia. Qed.
+Lemma nltSn : forall n, n < S n. Proof. intros. lia. Qed.
 
 Definition fliplkzh
            lim
@@ -706,8 +706,8 @@ Proof.
       rewrite hdxspeccase2. assumption.
 Qed.
 
-Definition mpred n (nnz : n <> 0) : nat. destruct n. elim nnz. reflexivity. apply n. Defined.
-Definition Sdec n m : {S n = m}+{S n <> m}. apply eq_nat_dec. Defined.
+Definition mpred n (nnz : n <> 0) : nat. Proof. destruct n. elim nnz. reflexivity. apply n. Defined.
+Definition Sdec n m : {S n = m}+{S n <> m}. Proof. apply eq_nat_dec. Defined.
 Lemma idxc2deriv :
   forall lim l n (nnz : n <> 0),
     @idxcont' lim l n <-> derivP _ _ (fe_idx _) (fun a b => S a = b) Sdec l (mpred _ nnz).
@@ -772,7 +772,7 @@ Proof.
   simpl in H0. destruct H0. rewrite <- H0. clear. intro. destruct f. exfalso. simpl in H. destruct fe_invariant0 as [ idnz _ ]. elim idnz. assumption.
 Qed.
 
-Definition isnil A l : {l = @nil A}+{l <> nil}. destruct l. left. reflexivity. right. intro. discriminate H. Defined.
+Definition isnil A l : {l = @nil A}+{l <> nil}. Proof. destruct l. left. reflexivity. right. intro. discriminate H. Defined.
 
 Lemma idxcapp :
   forall lim l ll n nn,

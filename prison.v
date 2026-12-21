@@ -26,5 +26,6 @@ Fixpoint flipwhile l n :=
 Definition prison cells := flipwhile (rep false cells) cells.
 
 Goal prison 10 = true::false::false::true::false::false::false::false::true::false::nil.
+Proof.
   compute. reflexivity.
 Qed.

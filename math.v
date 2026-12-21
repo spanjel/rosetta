@@ -78,7 +78,7 @@ Proof.
   elim n0. lia.
 Qed.
 
-Lemma OeqOZ : Z.of_nat 0 = 0%Z. simpl. reflexivity. Qed.
+Lemma OeqOZ : Z.of_nat 0 = 0%Z. Proof. simpl. reflexivity. Qed.
 
 Lemma divides_lt : forall m n, n <> 0 -> m <> 0 -> n mod m = 0 -> m <= n.
 Proof.

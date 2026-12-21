@@ -105,4 +105,4 @@ Proof.
   intros. intro. rewrite H in *. elim pf. reflexivity.
 Qed.
 
-Lemma eq_flip : forall A (a b : A) (pf : a = b), b = a. intros. rewrite pf. reflexivity. Qed.
+Lemma eq_flip : forall A (a b : A) (pf : a = b), b = a. Proof. intros. rewrite pf. reflexivity. Qed.

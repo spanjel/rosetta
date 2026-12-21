@@ -3,7 +3,7 @@ From Stdlib Require Import List.
 Require Export logic.
 From Stdlib Require Import Lia.
 
-Lemma Olen : forall n, 0 <= n. intro. induction n. constructor. constructor. assumption. Qed.
+Lemma Olen : forall n, 0 <= n. Proof. intro. induction n. constructor. constructor. assumption. Qed.
 
 Lemma SnleOef : forall n, S n <= 0 -> False.
 Proof.

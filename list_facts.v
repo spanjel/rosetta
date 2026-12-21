@@ -3,7 +3,7 @@ Require Export ucp.
 Require Export logic.
 Require Export nat_facts.
 
-Lemma eq_bool_dec : forall a b : bool, {a=b}+{a<>b}. decide equality. Qed.
+Lemma eq_bool_dec : forall a b : bool, {a=b}+{a<>b}. Proof. decide equality. Qed.
 
 Lemma remove_corr_neq :
   forall A dec (l : list A) a b,
@@ -210,7 +210,7 @@ Proof.
 Qed.
 
 Definition eq_dec_t A := forall a b : A, {a=b}+{a<>b}.
-Definition eq_pair_dec {A B} (deca : eq_dec_t A) (decb : eq_dec_t B) : forall a b : A * B, {a=b}+{a<>b}. decide equality. Defined.
+Definition eq_pair_dec {A B} (deca : eq_dec_t A) (decb : eq_dec_t B) : forall a b : A * B, {a=b}+{a<>b}. Proof. decide equality. Defined.
 
 Definition sig2sig A (P Q : A -> Prop) (impl : forall a : A, P a -> Q a) (x : {x | P x}) : {x | Q x} := exist _ (proj1_sig x) (impl _ (proj2_sig x)).
 
